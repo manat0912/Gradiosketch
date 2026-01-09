@@ -1,0 +1,10 @@
+2025-12-13T11:39:15.604Z [memory] {"ts":1765625955600,"step":0,"input":{"cwd":"C:\\pinokio\\api\\Gradiosketch"},"args":{"cwd":"C:\\pinokio\\api\\Gradiosketch"},"global":{},"local":{},"port":42003}
+2025-12-13T11:39:15.604Z [memory] 
+2025-12-13T11:50:46.879Z [memory] {"ts":1765626646878,"step":0,"input":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"123e2708-9332-4fa0-adbc-8dab1a5e6967"},"args":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"123e2708-9332-4fa0-adbc-8dab1a5e6967"},"global":{},"local":{},"port":42003}
+2025-12-13T11:50:46.879Z [memory] 
+2025-12-13T11:55:45.736Z [memory] {"ts":1765626945736,"step":0,"input":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"de3ab8d2-04d0-43bb-9708-0267dffd7773"},"args":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"de3ab8d2-04d0-43bb-9708-0267dffd7773"},"global":{},"local":{},"port":42003}
+2025-12-13T11:55:45.736Z [memory] 
+2025-12-13T11:59:30.005Z [memory] {"ts":1765627170004,"step":0,"input":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"64a03ec8-b63d-44f8-a411-86637d64fbb7"},"args":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"64a03ec8-b63d-44f8-a411-86637d64fbb7"},"global":{},"local":{},"port":42003}
+2025-12-13T11:59:30.005Z [memory] 
+2025-12-13T12:09:31.648Z [memory] {"ts":1765627771647,"step":0,"input":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"3aa7bc85-0f0d-4b05-98ef-1302b7debc95"},"args":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"3aa7bc85-0f0d-4b05-98ef-1302b7debc95"},"global":{},"local":{},"port":42003}
+2025-12-13T12:09:31.648Z [memory] 

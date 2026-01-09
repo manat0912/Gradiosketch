@@ -1,0 +1,15 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base && git clone https://github.com/gradio-app/gradio.git app
+Cloning into 'app'...
+remote: Enumerating objects: 144427, done.
+remote: Counting objects: 100% (58/58), done.
+remote: Compressing objects: 100% (40/40), done.
+remote: Total 144427 (delta 28), reused 21 (delta 18), pack-reused 144369 (from 2)
+Receiving objects: 100% (144427/144427), 305.85 MiB | 12.26 MiB/s, done.
+Resolving deltas: 100% (104380/104380), done.
+Updating files: 100% (3199/3199), done.
+
+(base) C:\pinokio\api\Gradiosketch>

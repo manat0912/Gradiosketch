@@ -1,0 +1,591 @@
+[api shell.run]
+
+ ████████████  ██████████ ██████   ██████ █████ ██████   █████ █████
+░░░██████░░░░░███░░███░░░░░█░░██████ ██████ ░░███ ░░██████ ░░███ ░░███
+  ░░░███      ███     ░░░  ░███  █ ░  ░███░█████░███  ░███  ░███░███ ░███  ░███
+    ░░░███   ░███░██████    ░███░░███ ░███  ░███  ░███░░███░███  ░███
+     ███░    ░███    █████ ░███░░█    ░███ ░░░  ░███  ░███  ░███ ░░██████  ░███
+   ███░      ░░███  ░░███  ░███ ░   █ ░███      ░███  ░███  ░███  ░░█████  ░███
+
+ ████████████  ██████████ ██████   ██████ █████ ██████   █████ █████
+░░░██████░░░░░███░░███░░░░░█░░██████ ██████ ░░███ ░░██████ ░░███ ░░███
+  ░░░███      ███     ░░░  ░███  █ ░  ░███░█████░███  ░███  ░███░███ ░███  ░███
+    ░░░███   ░███░██████    ░███░░███ ░███  ░███  ░███░░███░███  ░███
+     ███░    ░███    █████ ░███░░█    ░███ ░░░  ░███  ░███  ░███ ░░██████  ░███
+   ███░      ░░███  ░░███  ░███ ░   █ ░███      ░███  ░███  ░███  ░░█████  ░███
+ ███░░░█████████  ██████████ █████     █████ █████ █████  ░░█████ █████
+░░░░░░░░░░░░  ░░░░░░░░░░ ░░░░░     ░░░░░ ░░░░░ ░░░░░    ░░░░░ ░░░░░
+
+v0.21.0-nightly.20251213.977248e09
+Tips for getting started:
+1. Ask questions, edit files, or run commands.
+2. Be specific for the best results.
+3. /help for more information.
+
+> start.js are the other js files are  still mnot showing up in pinokio terminal after installation
+
+✦ I will investigate why the scripts are not showing up. First, I need to check the contents of the pinokio.js file, as it is responsible for rendering the UI.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  ReadFile pinokio.js                                                                                                                                                                                                                                 │
+│                                                                                                                                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ The pinokio.js file shows menu items based on whether the app directory exists. The user reports that the start, reset, and update options aren't appearing post-installation, which suggests the app directory isn't being found where it's expected.  
+  I'll examine install.js to see how and where it creates that directory.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  ReadFile install.js                                                                                                                                                                                                                                 │
+│                                                                                                                                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ My analysis of pinokio.js and install.js suggests the application directory is created correctly, but the UI isn't updating. The issue seems to be how pinokio.js checks for the app's existence and running state. The current implementation uses     
+  kernel.exists() and kernel.local(), but the Pinokio documentation and examples point to using an info object with info.exists() and info.local(). This discrepancy is likely the root cause of the UI refresh problem. I will now correct pinokio.js to 
+  use the documented info object for state detection, which should resolve the issue.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Edit pinokio.js: module.exports = {... => module.exports = {...                                                                                                                                                                                     │
+│                                                                                                                                                                                                                                                        │
+│ 1   module.exports = {│
+│ 2 -   menu: async (kernel) => {│
+│ 3 -     let installed = await kernel.exists("app")│
+│ 4 -     let running = await kernel.running("start.js")│
+│ 5 -     let local = await kernel.local("start.js")│
+│ 2 +   menu: (kernel, info) => {│
+│ 3 +     let installed = info.exists("app")│
+│ 4 +     let running = info.running("start.js")│
+│ 5 +     let local = info.local("start.js")│
+│ 6       let url = local ? local.url : null│
+│ 7       let menu = []│
+│ 8                                                                                                                                                                                                                                                      │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ I have corrected the pinokio.js file. The menu should now display the other scripts after installation.
+
+> Caching examples at: 'C:\pinokio\api\Gradiosketch\app\.gradio\cached_examples\47'
+  ERROR:    Exception in ASGI application
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+      resp = templates.TemplateResponse(
+  The above exception was the direct cause of the following exception:tte\templating.py", line 209, in TemplateResponse
+      template = self.get_template(name)
+  Traceback (most recent call last):h\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+      result = await app(  # type: ignore[func-returns-value]es\jinja2\environment.py", line 1016, in get_template
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+      return await self.app(scope, receive, send)\site-packages\jinja2\environment.py", line 975, in _load_template
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+      await super().__call__(scope, receive, send)site-packages\jinja2\loaders.py", line 126, in load
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+      await self.middleware_stack(scope, receive, send)packages\jinja2\loaders.py", line 209, in get_source
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+      raise excions.TemplateNotFound: 'frontend/index.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+      await self.app(scope, receive, _send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+      await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+      await route.handle(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+      await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+      response = await f(request)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+      raw_response = await run_endpoint_function(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+      return await run_in_threadpool(dependant.call, **values)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+      return await anyio.to_thread.run_sync(func)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+      return await get_async_backend().run_sync_in_worker_thread(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+      return await future
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+      result = context.run(func, *args)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 770, in main
+      raise ValueError(
+  ValueError: Did you install Gradio from source files? You need to build the frontend by running /scripts/build_frontend.sh
+
+
+  ===================================================
+  # local variables
+  {
+    "url": "http://127.0.0.1:7860"
+  }
+  ===================================================
+
+  ERROR:    Exception in ASGI application
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+      resp = templates.TemplateResponse(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+      template = self.get_template(name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+      return self.env.get_template(name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+      return self._load_template(name, globals)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+      template = self.loader.load(self, name, self.make_globals(globals))
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+      source, filename, uptodate = self.get_source(environment, name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+      raise TemplateNotFound(
+  jinja2.exceptions.TemplateNotFound: 'frontend/index.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+  The above exception was the direct cause of the following exception:
+
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+      result = await app(  # type: ignore[func-returns-value]
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+      await super().__call__(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+      await self.app(scope, receive, _send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+      await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+      await route.handle(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+      await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+      response = await f(request)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+      raw_response = await run_endpoint_function(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+      return await run_in_threadpool(dependant.call, **values)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+      return await anyio.to_thread.run_sync(func)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+      return await get_async_backend().run_sync_in_worker_thread(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+      return await future
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+      result = context.run(func, *args)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 770, in main
+      raise ValueError(
+  ValueError: Did you install Gradio from source files? You need to build the frontend by running /scripts/build_frontend.sh
+  ERROR:    Exception in ASGI application
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+      resp = templates.TemplateResponse(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+      template = self.get_template(name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+      return self.env.get_template(name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+      return self._load_template(name, globals)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+      template = self.loader.load(self, name, self.make_globals(globals))
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+      source, filename, uptodate = self.get_source(environment, name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+      raise TemplateNotFound(
+  jinja2.exceptions.TemplateNotFound: 'frontend/index.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+  The above exception was the direct cause of the following exception:
+
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+      result = await app(  # type: ignore[func-returns-value]
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+      await super().__call__(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+      await self.app(scope, receive, _send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+      await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+      await route.handle(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+      await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+      response = await f(request)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+      raw_response = await run_endpoint_function(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+      return await run_in_threadpool(dependant.call, **values)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+      return await anyio.to_thread.run_sync(func)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+      return await get_async_backend().run_sync_in_worker_thread(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+      return await future
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+      result = context.run(func, *args)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 770, in main
+      raise ValueError(
+  ValueError: Did you install Gradio from source files? You need to build the frontend by running /scripts/build_frontend.sh
+  ERROR:    Exception in ASGI application
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+      resp = templates.TemplateResponse(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+      template = self.get_template(name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+      return self.env.get_template(name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+      return self._load_template(name, globals)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+      template = self.loader.load(self, name, self.make_globals(globals))
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+      source, filename, uptodate = self.get_source(environment, name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+      raise TemplateNotFound(
+  jinja2.exceptions.TemplateNotFound: 'frontend/index.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+  The above exception was the direct cause of the following exception:
+
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+      result = await app(  # type: ignore[func-returns-value]
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+      await super().__call__(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+      await self.app(scope, receive, _send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+      await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+      await route.handle(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+      await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+      response = await f(request)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+      raw_response = await run_endpoint_function(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+      return await run_in_threadpool(dependant.call, **values)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+      return await anyio.to_thread.run_sync(func)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+      return await get_async_backend().run_sync_in_worker_thread(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+      return await future
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+      result = context.run(func, *args)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 770, in main
+      raise ValueError(
+  ValueError: Did you install Gradio from source files? You need to build the frontend by running /scripts/build_frontend.sh
+  ERROR:    Exception in ASGI application
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+      resp = templates.TemplateResponse(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+      template = self.get_template(name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+      return self.env.get_template(name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+      return self._load_template(name, globals)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+      template = self.loader.load(self, name, self.make_globals(globals))
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+      source, filename, uptodate = self.get_source(environment, name)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+      raise TemplateNotFound(
+  jinja2.exceptions.TemplateNotFound: 'frontend/index.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+  The above exception was the direct cause of the following exception:
+
+  Traceback (most recent call last):
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+      result = await app(  # type: ignore[func-returns-value]
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+      await super().__call__(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+      await self.app(scope, receive, _send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+      return await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+      await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+      await self.middleware_stack(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+      await route.handle(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+      await self.app(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+      await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+      raise exc
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+      await app(scope, receive, sender)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+      response = await f(request)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+      raw_response = await run_endpoint_function(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+      return await run_in_threadpool(dependant.call, **values)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+      return await anyio.to_thread.run_sync(func)
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+      return await get_async_backend().run_sync_in_worker_thread(
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+      return await future
+    File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+      result = context.run(func, *args)
+    File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 770, in main
+      raise ValueError(
+  ValueError: Did you install Gradio from source files? You need to build the frontend by running /scripts/build_frontend.sh
+  Traceback (most recent call last):
+    File "C:\pinokio\bin\miniconda\lib\runpy.py", line 196, in _run_module_as_main
+      return _run_code(code, main_globals, None,
+    File "C:\pinokio\bin\miniconda\lib\runpy.py", line 86, in _run_code
+      exec(code, run_globals)
+    File "C:\pinokio\api\Gradiosketch\app\demo\kitchen_sink\run.py", line 166, in <module>
+      demo.launch()
+    File "C:\pinokio\api\Gradiosketch\app\gradio\blocks.py", line 2767, in launch
+      raise ValueError(
+  ValueError: When localhost is not accessible, a shareable link must be created. Please set share=True or check your proxy settings to allow access to localhost.
+
+  (env) (base) C:\pinokio\api\Gradiosketch\app>
+
+  ██ Terminated Shell 3996ab7f-f50c-4cb0-acbe-be1aa6b42a22
+
+✦ Based on the error logs, I've identified three key issues: a missing frontend/index.html template, a ValueError indicating the Gradio frontend needs to be built with /scripts/build_frontend.sh, and a ValueError suggesting a localhost accessibility
+  problem. My plan is to first locate and analyze the build_frontend.sh script, then execute the necessary pnpm commands to build the frontend since the project uses pnpm. To permanently fix this, I will add the frontend build step to install.js and
+  modify start.js to pass share=True to the run.py script to resolve the localhost error. I will begin by examining the app/scripts directory for the build script.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Shell ls -F C:\pinokio\api\Gradiosketch\app\scripts [current working directory C:\pinokio\api\Gradiosketch] (List the contents of the scripts directory to locate the frontend build script.)                                                       │
+│                                                                                                                                                                                                                                                        │
+│ Get-ChildItem : Parameter cannot be processed because the parameter name 'F' is ambiguous. Possible matches include: -Filter -Force.│
+│ At line:1 char:4│
+│ + ls -F C:\pinokio\api\Gradiosketch\app\scripts│
+│ +    ~~│
+│     + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException│
+│     + FullyQualifiedErrorId : AmbiguousParameter,Microsoft.PowerShell.Commands.GetChildItemCommand│
+│                                                                                                                                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ ls -F failed. I'll use Get-ChildItem to list the files in C:\pinokio\api\Gradiosketch\app\scripts\ to find build_frontend.sh.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Shell ls C:\pinokio\api\Gradiosketch\app\scripts [current working directory C:\pinokio\api\Gradiosketch] (List the contents of the scripts directory to locate the frontend build script.)                                                          │
+│                                                                                                                                                                                                                                                        │
+│                                                                                                                                                                                                                                                        │
+│                                                                                                                                                                                                                                                        │
+│     Directory: C:\pinokio\api\Gradiosketch\app\scripts│
+│                                                                                                                                                                                                                                                        │
+│                                                                                                                                                                                                                                                        │
+│ Mode                 LastWriteTime         Length Name│
+│ ----                 -------------         ------ ----│
+│ d-----        14/12/2025   1:09 am                load_test│
+│ -a----        14/12/2025   1:09 am           1220 benchmark_latency_api.py│
+│ -a----        14/12/2025   1:09 am           3763 benchmark_latency_mcp.py│
+│ -a----        14/12/2025   1:09 am            335 build_frontend.bat│
+│ -a----        14/12/2025   1:09 am            214 build_frontend.sh│
+│ -a----        14/12/2025   1:09 am           2812 copy_demos.py│
+│ -a----        14/12/2025   1:09 am            441 create_test_requirements.bat│
+│ -a----        14/12/2025   1:09 am            287 create_test_requirements.sh│
+│ -a----        14/12/2025   1:09 am           1563 delete_old_spaces.py│
+│ -a----        14/12/2025   1:09 am           2356 download_artifacts.py│
+│ -a----        14/12/2025   1:09 am            443 format_backend.bat│
+│ -a----        14/12/2025   1:09 am            269 format_backend.sh│
+│ -a----        14/12/2025   1:09 am            294 format_frontend.bat│
+│ -a----        14/12/2025   1:09 am            212 format_frontend.sh│
+│ -a----        14/12/2025   1:09 am           1187 format_release_notes.py│
+│ -a----        14/12/2025   1:09 am           4039 generate_notebooks.py│
+│ -a----        14/12/2025   1:09 am            563 generate_theme.py│
+│ -a----        14/12/2025   1:09 am           1833 helpers.bat│
+│ -a----        14/12/2025   1:09 am           2178 helpers.sh│
+│ -a----        14/12/2025   1:09 am            283 install_gradio.bat│
+│ -a----        14/12/2025   1:09 am            204 install_gradio.sh│
+│ -a----        14/12/2025   1:09 am            360 install_test_requirements.bat│
+│ -a----        14/12/2025   1:09 am            279 install_test_requirements.sh│
+│ -a----        14/12/2025   1:09 am            230 launch_website.bat│
+│ -a----        14/12/2025   1:09 am            148 launch_website.sh│
+│ -a----        14/12/2025   1:09 am            175 lint_backend.bat│
+│ -a----        14/12/2025   1:09 am            162 lint_backend.sh│
+│ -a----        14/12/2025   1:09 am           3016 overwrite_xray_config.py│
+│ -a----        14/12/2025   1:09 am            143 run_backend_tests.bat│
+│ -a----        14/12/2025   1:09 am            126 run_backend_tests.sh│
+│ -a----        14/12/2025   1:09 am            222 run_frontend.bat│
+│ -a----        14/12/2025   1:09 am            140 run_frontend.sh│
+│ -a----        14/12/2025   1:09 am           2802 sync_frontend.py│
+│ -a----        14/12/2025   1:09 am            170 type_check_backend.bat│
+│ -a----        14/12/2025   1:09 am            129 type_check_backend.sh│
+│ -a----        14/12/2025   1:09 am           5055 upload_demo_to_space.py│
+│ -a----        14/12/2025   1:09 am           5272 upload_docs_json.py│
+│ -a----        14/12/2025   1:09 am           6204 upload_website_demos.py│
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ Okay, build scripts found. Since I'm on Windows, I'll examine the contents of build_frontend.bat.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  ReadFile app\scripts\build_frontend.bat                                                                                                                                                                                                             │
+│                                                                                                                                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ I'll fix the Gradio app's startup failure. The frontend is missing, so I'll automate its build by adding commands from build_frontend.bat into a new shell.run step in install.js. I'll handle the share=True error only if it persists post-build, as a
+  successful build might resolve it. My immediate action is to read and then update install.js.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  ReadFile install.js                                                                                                                                                                                                                                 │
+│                                                                                                                                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ Okay, I'm adding a shell.run step to install.js to build the frontend. I'll run python scripts/generate_theme.py, pnpm i --frozen-lockfile --ignore-scripts, and pnpm build in the app directory. Then, I'll use the replace tool to update install.js
+  with this new step.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Edit install.js: module.exports = {... => module.exports = {...                                                                                                                                                                                     │
+│                                                                                                                                                                                                                                                        │
+│ 22"uv pip install -r demo/kitchen_sink/requirements.txt"│
+│ 23]│
+│ 24}│
+│ 25 +     },│
+│ 26 +     {│
+│ 27 +       method: "shell.run",│
+│ 28 +       params: {│
+│ 29 +path: "app",│
+│ 30 +message: [│
+│ 31 +"python scripts/generate_theme.py",│
+│ 32 +"pnpm i --frozen-lockfile --ignore-scripts",│
+│ 33 +"pnpm build"│
+│ 34 +]│
+│ 35}│
+│ 36 +     }│
+│ 37     ]│
+│ 38   }│
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ Okay, install.js is updated. Next, I'll tackle the Gradio share=True error. start.js runs run.py, so I'll check run.py to see if I can pass a command-line argument to set share=True in the launch() method. Time to examine the file.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  ReadFile app\demo\kitchen_sink\run.py                                                                                                                                                                                                               │
+│                                                                                                                                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ run.py calls demo.launch(), but an error advises share=True. I'd rather not edit the file. I'll research if a command-line flag can set share=True for Gradio's launch() to avoid modifying the code. I'll search for "gradio launch command line
+  arguments share".
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  GoogleSearch Searching the web for: "gradio launch command line arguments share"                                                                                                                                                                    │
+│                                                                                                                                                                                                                                                        │
+│ Search results for "gradio launch command line arguments share" returned.│
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ share=True is needed, but I won't modify the original run.py. Instead, I'll create a new script. My plan is to create app/start_gradio.py which will import the demo object from run.py and launch it with share=True. Then, I'll modify start.js to
+  execute this new script from within the app directory. This approach is cleaner and avoids altering the cloned repository. First, I will create the app/start_gradio.py file.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  WriteFile Writing to app\start_gradio.py                                                                                                                                                                                                            │
+│                                                                                                                                                                                                                                                        │
+│ 1 from demo.kitchen_sink.run import demo│
+│ 2                                                                                                                                                                                                                                                      │
+│ 3 demo.launch(share=True)│
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ Okay, I'll modify start.js to run app/start_gradio.py. I'll read the file, then replace the message in shell.run to execute the new script.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  ReadFile start.js                                                                                                                                                                                                                                   │
+│                                                                                                                                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ Okay, I'm updating start.js. I'll use replace to change the script from python -m demo.kitchen_sink.run to python start_gradio.py.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Edit start.js: module.exports = {... => module.exports = {...                                                                                                                                                                                       │
+│                                                                                                                                                                                                                                                        │
+│  6   params: {│
+│  7     venv: "env",│
+│  8     path: "app",│
+│  9 -   message: "python -m demo.kitchen_sink.run",│
+│  9 +   message: "python start_gradio.py",│
+│ 10     on: [{│
+│ 11 -     "event": "/(http:\/\/127.0.0.1:[0-9]+)/",│
+│ 11 +     "event": "/(http:\/\/\\S+)/",│
+│ 12       "done": true│
+│ 13     }]│
+│ 14   }│
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ I've modified install.js to build the Gradio frontend, created app/start_gradio.py to launch the app with share=True, and updated start.js to use it. These fixes should resolve the user's errors. I'll now notify the user to try installation and    
+  startup again.I've updated install.js to build the frontend, created app/start_gradio.py to launch the server with share=True, and updated start.js to use the new script, which should resolve the user's errors. I am now finished and will inform the
+  user.Okay, I've updated install.js to build the frontend, created and switched start.js to use app/start_gradio.py with share=True. This should fix the errors. I'll notify the user to try again.I've implemented fixes for the errors from the last   
+  turn: I added a frontend build to install.js, created app/start_gradio.py to launch the app with share=True, and updated start.js to use it. I'll now inform the user that the issues should be resolved and that they can retry the installation and   
+  application start.
+
+ Using: 2 GEMINI.md filesaccepting edits (shift + tab to toggle)
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ >   Type your message or @path/to/file                                                                                                                                                                                                                 │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ C:\pinokio\api\Gradiosketchno sandbox (see /docs)auto 
+

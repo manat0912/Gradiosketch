@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "version": 1,
+  "title": "GradioSketch",
+  "description": "A UI for creating and sharing interactive ML apps, built with Gradio.",
+  "icon": "icon.png"
+}

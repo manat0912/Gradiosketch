@@ -1,0 +1,455 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch\app>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base & C:\pinokio\api\Gradiosketch\app\env\Scripts\activate C:\pinokio\api\Gradiosketch\app\env && python start_gradio.py
+* Running on local URL:  http://127.0.0.1:7860
+Using cache from 'C:\pinokio\api\Gradiosketch\app\.gradio\cached_examples\47' directory. If method or examples have changed since last caching, delete this folder to clear cache.
+
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+    resp = templates.TemplateResponse(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'frontend/share.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+    response = await f(request)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+    raw_response = await run_endpoint_function(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 765, in main
+    raise ValueError(
+ValueError: Did you install Gradio from source files? Share mode only works when Gradio is installed through the pip package.
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+    resp = templates.TemplateResponse(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'frontend/share.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+    response = await f(request)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+    raw_response = await run_endpoint_function(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 765, in main
+    raise ValueError(
+ValueError: Did you install Gradio from source files? Share mode only works when Gradio is installed through the pip package.
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+    resp = templates.TemplateResponse(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'frontend/share.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+    response = await f(request)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+    raw_response = await run_endpoint_function(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 765, in main
+    raise ValueError(
+ValueError: Did you install Gradio from source files? Share mode only works when Gradio is installed through the pip package.
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+    resp = templates.TemplateResponse(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'frontend/share.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+    response = await f(request)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+    raw_response = await run_endpoint_function(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 765, in main
+    raise ValueError(
+ValueError: Did you install Gradio from source files? Share mode only works when Gradio is installed through the pip package.
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+    resp = templates.TemplateResponse(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'frontend/share.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+    response = await f(request)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+    raw_response = await run_endpoint_function(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 765, in main
+    raise ValueError(
+ValueError: Did you install Gradio from source files? Share mode only works when Gradio is installed through the pip package.
+* Running on public URL: https://68f18e7e611e3844ef.gradio.live
+
+This share link expires in 1 week. For free permanent hosting and GPU upgrades, run `gradio deploy` from the terminal in the working directory to deploy to Hugging Face Spaces (https://huggingface.co/spaces)
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 754, in main
+    resp = templates.TemplateResponse(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'frontend/share.html' not found in search path: 'C:/pinokio/api/Gradiosketch/app/gradio/templates'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 403, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\applications.py", line 1139, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\brotli_middleware.py", line 74, in __call__
+    return await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\route_utils.py", line 882, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 120, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 106, in app
+    response = await f(request)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 430, in app
+    raw_response = await run_endpoint_function(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\fastapi\routing.py", line 318, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "C:\pinokio\api\Gradiosketch\app\env\lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "C:\pinokio\api\Gradiosketch\app\gradio\routes.py", line 765, in main
+    raise ValueError(
+ValueError: Did you install Gradio from source files? Share mode only works when Gradio is installed through the pip package.

@@ -1,0 +1,37 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch\app>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base && pnpm build
+
+> gradio-ui@0.0.1 build C:\pinokio\api\Gradiosketch\app
+> pnpm css && pnpm --filter=@gradio/dataframe-interim build && cross-env NODE_OPTIONS='--max-old-space-size=8192' pnpm --filter @self/app build --emptyOutDir && pnpm --filter @self/spa build --emptyOutDir && pnpm --filter @gradio/preview build
+
+
+> gradio-ui@0.0.1 css C:\pinokio\api\Gradiosketch\app
+> pnpm --filter @gradio/theme generate
+
+
+> @gradio/theme@0.5.0 generate C:\pinokio\api\Gradiosketch\app\js\theme
+> pollen -c src/pollen.config.cjs
+
+file:///C:/pinokio/api/Gradiosketch/app/node_modules/.pnpm/pollen-css@5.0.2/node_modules/pollen-css/dist/index.js:5006
+throw new Error('Could not dynamically require "' + path + '". Please configure the dynamicRequireTargets or/and ignoreDynamicRequires option of @rollup/plugin-commonjs appropriately for this require call to work.');
+      ^
+
+Error: Could not dynamically require "C:\pinokio\api\Gradiosketch\app\js\theme\src\pollen.config.cjs". Please configure the dynamicRequireTargets or/and ignoreDynamicRequires option of @rollup/plugin-commonjs appropriately for this require call to work.
+    at commonjsRequire (file:///C:/pinokio/api/Gradiosketch/app/node_modules/.pnpm/pollen-css@5.0.2/node_modules/pollen-css/dist/index.js:5006:8)
+    at dynamicImport (file:///C:/pinokio/api/Gradiosketch/app/node_modules/.pnpm/pollen-css@5.0.2/node_modules/pollen-css/dist/index.js:5061:11)
+    at async Object.load (file:///C:/pinokio/api/Gradiosketch/app/node_modules/.pnpm/pollen-css@5.0.2/node_modules/pollen-css/dist/index.js:5284:42)
+    at async getConfig (file:///C:/pinokio/api/Gradiosketch/app/node_modules/.pnpm/pollen-css@5.0.2/node_modules/pollen-css/dist/index.js:47196:11)
+    at async file:///C:/pinokio/api/Gradiosketch/app/node_modules/.pnpm/pollen-css@5.0.2/node_modules/pollen-css/dist/index.js:47242:20
+
+Node.js v24.9.0
+C:\pinokio\api\Gradiosketch\app\js\theme:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @gradio/theme@0.5.0 generate: `pollen -c src/pollen.config.cjs`
+Exit status 1
+ WARN   Local package.json exists, but node_modules missing, did you mean to install?
+ ELIFECYCLE  Command failed with exit code 1.
+ ELIFECYCLE  Command failed with exit code 1.
+
+(base) C:\pinokio\api\Gradiosketch\app>

@@ -1,0 +1,23 @@
+2025-12-13T12:42:53.016Z [memory] {"ts":1765629773015,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:53.016Z [memory] 
+2025-12-13T12:42:53.016Z [memory] {"ts":1765629773015,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:53.016Z [memory] 
+2025-12-13T12:42:53.037Z [api log] 
+2025-12-13T12:42:53.037Z [api log] 
+2025-12-13T12:42:53.037Z [api log] 🔄 Starting Gradio update...
+2025-12-13T12:42:53.585Z [memory] {"ts":1765629773584,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:53.585Z [memory] 
+2025-12-13T12:42:58.568Z [memory] {"ts":1765629778568,"step":2,"input":{"id":"fa44fa90-ffb9-44cc-a2a3-3dee583c358d"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:58.568Z [memory] 
+2025-12-13T12:42:58.590Z [api log] Updating Node.js dependencies...
+2025-12-13T12:42:58.590Z [api log] 
+2025-12-13T12:42:58.590Z [api log] 
+2025-12-13T12:42:59.149Z [memory] {"ts":1765629779148,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:59.149Z [memory] 
+2025-12-13T12:43:36.472Z [memory] {"ts":1765629816472,"step":4,"input":{"id":"7c375973-30c1-485b-8f08-d29942a43734"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:43:36.472Z [memory] 
+2025-12-13T12:43:36.495Z [api log] Rebuilding JavaScript/Svelte frontend...
+2025-12-13T12:43:36.496Z [api log] 
+2025-12-13T12:43:36.496Z [api log] 
+2025-12-13T12:43:37.068Z [memory] {"ts":1765629817068,"step":5,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:43:37.068Z [memory] 

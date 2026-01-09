@@ -1,0 +1,9 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch\app>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base & C:\pinokio\api\Gradiosketch\app\env\Scripts\activate C:\pinokio\api\Gradiosketch\app\env && python demo/image_editor_sketchpad/run.py
+C:\pinokio\api\Gradiosketch\app\demo\image_editor_sketchpad\run.py:24: UserWarning: The parameters have been moved from the Blocks constructor to the launch() method in Gradio 6.0: css. Please pass these parameters to launch() instead.
+  with gr.Blocks(fill_height=True, css=css) as demo:
+* Running on local URL:  http://127.0.0.1:7860
+* To create a public link, set `share=True` in `launch()`.

@@ -1,0 +1,195 @@
+[memory]
+{"ts":1765629584179,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[memory]
+{"ts":1765629584179,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+🗑️  Resetting Gradio installation...
+[api log]
+
+
+[memory]
+{"ts":1765629584715,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api fs.rm]
+
+removing:
+C:\pinokio\api\Gradiosketch\app
+
+[api fs.rm]
+done
+
+[memory]
+{"ts":1765629585930,"step":2,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+Removing Python environment...
+[api log]
+
+
+[memory]
+{"ts":1765629586513,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api fs.rm]
+
+removing:
+C:\pinokio\api\Gradiosketch\env
+
+[api fs.rm]
+done
+
+[memory]
+{"ts":1765629587192,"step":4,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+✅ Reset complete! Click 'Install' to do a fresh installation.
+[api log]
+
+
+[memory]
+{"ts":1765629701227,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[memory]
+{"ts":1765629701227,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+🗑️  Resetting Gradio installation...
+[api log]
+
+
+[memory]
+{"ts":1765629701777,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api fs.rm]
+
+removing:
+C:\pinokio\api\Gradiosketch\app
+
+[api fs.rm]
+done
+
+[memory]
+{"ts":1765629702971,"step":2,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+Removing Python environment...
+[api log]
+
+
+[memory]
+{"ts":1765629703548,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api fs.rm]
+
+removing:
+C:\pinokio\api\Gradiosketch\env
+
+[api fs.rm]
+done
+
+[memory]
+{"ts":1765629704235,"step":4,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+✅ Reset complete! Click 'Install' to do a fresh installation.
+[api log]
+
+
+[memory]
+{"ts":1765629961805,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[memory]
+{"ts":1765629961805,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+🗑️  Resetting Gradio installation...
+[api log]
+
+
+[memory]
+{"ts":1765629962346,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api fs.rm]
+
+removing:
+C:\pinokio\api\Gradiosketch\app
+
+[api fs.rm]
+done
+
+[memory]
+{"ts":1765629968740,"step":2,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+Removing Python environment...
+[api log]
+
+
+[memory]
+{"ts":1765629969310,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api fs.rm]
+
+removing:
+C:\pinokio\api\Gradiosketch\env
+
+[api fs.rm]
+done
+
+[memory]
+{"ts":1765629969990,"step":4,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+✅ Reset complete! Click 'Install' to do a fresh installation.
+[api log]
+
+
+[memory]
+{"ts":1765630239240,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[memory]
+{"ts":1765630239240,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+🗑️  Resetting Gradio installation...
+[api log]
+
+
+[memory]
+{"ts":1765630239791,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api fs.rm]
+
+removing:
+C:\pinokio\api\Gradiosketch\app
+
+[api fs.rm]
+done
+
+[memory]
+{"ts":1765630245957,"step":2,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+Removing Python environment...
+[api log]
+
+
+[memory]
+{"ts":1765630246526,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api fs.rm]
+
+removing:
+C:\pinokio\api\Gradiosketch\env
+
+[api fs.rm]
+done
+
+[memory]
+{"ts":1765630247191,"step":4,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+
+[api log]
+✅ Reset complete! Click 'Install' to do a fresh installation.
+[api log]
+

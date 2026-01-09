@@ -1,0 +1,183 @@
+2025-12-13T12:12:13.085Z [memory] {"ts":1765627933084,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:12:13.085Z [memory] 
+2025-12-13T12:12:13.085Z [memory] {"ts":1765627933084,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:12:13.085Z [memory] 
+2025-12-13T12:12:21.294Z [memory] {"ts":1765627941293,"step":1,"input":{"id":"3996ab7f-f50c-4cb0-acbe-be1aa6b42a22","event":["http://127.0.0.1:7860","http://127.0.0.1:7860"]},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:12:21.294Z [memory] 
+2025-12-13T12:12:21.298Z [api local.set] 
+2025-12-13T12:12:21.298Z [api local.set] 
+2025-12-13T12:12:21.298Z [api local.set] ===================================================
+2025-12-13T12:12:21.298Z [api local.set] 
+2025-12-13T12:12:21.298Z [api local.set] {
+2025-12-13T12:12:21.298Z [api local.set]   "url": "http://127.0.0.1:7860"
+2025-12-13T12:12:21.298Z [api local.set] }
+2025-12-13T12:12:21.298Z [api local.set] 
+2025-12-13T12:12:21.298Z [api local.set] ===================================================
+2025-12-13T12:12:21.298Z [api local.set] 
+2025-12-13T12:12:21.298Z [api local.set] 
+2025-12-13T12:12:21.298Z [api local.set] # local variables
+2025-12-13T12:12:21.298Z [api local.set] 
+2025-12-13T12:27:02.631Z [memory] {"ts":1765628822630,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:27:02.631Z [memory] 
+2025-12-13T12:27:02.631Z [memory] {"ts":1765628822630,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:27:02.631Z [memory] 
+2025-12-13T12:27:08.368Z [memory] {"ts":1765628828368,"step":1,"input":{"id":"2f19a52a-dc23-41d0-ad86-e64b89d952ff","event":["http://127.0.0.1:7860","http://127.0.0.1:7860"]},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:27:08.368Z [memory] 
+2025-12-13T12:27:08.417Z [api local.set] 
+2025-12-13T12:27:08.417Z [api local.set] 
+2025-12-13T12:27:08.417Z [api local.set] ===================================================
+2025-12-13T12:27:08.417Z [api local.set] 
+2025-12-13T12:27:08.417Z [api local.set] # local variables
+2025-12-13T12:27:08.417Z [api local.set] 
+2025-12-13T12:27:08.417Z [api local.set] {
+2025-12-13T12:27:08.417Z [api local.set]   "url": "http://127.0.0.1:7860"
+2025-12-13T12:27:08.417Z [api local.set] }
+2025-12-13T12:27:08.417Z [api local.set] 
+2025-12-13T12:27:08.417Z [api local.set] ===================================================
+2025-12-13T12:27:08.417Z [api local.set] 
+2025-12-13T12:27:08.417Z [api local.set] 
+2025-12-14T13:31:01.367Z [memory] {"ts":1765719061366,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-14T13:31:01.367Z [memory] 
+2025-12-14T13:31:01.367Z [memory] {"ts":1765719061366,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-14T13:31:01.367Z [memory] 
+2025-12-14T13:31:01.392Z [api log] 🚀 Starting Gradio Sketchpad Demo...
+2025-12-14T13:31:01.392Z [api log] 
+2025-12-14T13:31:01.392Z [api log] 
+2025-12-14T13:31:01.954Z [memory] {"ts":1765719061953,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-14T13:31:01.954Z [memory] 
+2025-12-14T13:31:09.407Z [memory] {"ts":1765719069406,"step":2,"input":{"id":"d3d14632-0300-4996-9b30-831b5a03de35","event":["http://127.0.0.1:7860","http://127.0.0.1:7860"]},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-14T13:31:09.407Z [memory] 
+2025-12-14T13:31:09.411Z [api local.set] 
+2025-12-14T13:31:09.411Z [api local.set] 
+2025-12-14T13:31:09.411Z [api local.set] ===================================================
+2025-12-14T13:31:09.411Z [api local.set] 
+2025-12-14T13:31:09.411Z [api local.set] # local variables
+2025-12-14T13:31:09.411Z [api local.set] 
+2025-12-14T13:31:09.411Z [api local.set] {
+2025-12-14T13:31:09.411Z [api local.set]   "url": "http://127.0.0.1:7860"
+2025-12-14T13:31:09.411Z [api local.set] }
+2025-12-14T13:31:09.411Z [api local.set] 
+2025-12-14T13:31:09.411Z [api local.set] ===================================================
+2025-12-14T13:31:09.411Z [api local.set] 
+2025-12-14T13:31:09.411Z [api local.set] 
+2025-12-14T13:31:10.028Z [memory] {"ts":1765719070027,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{"url":"http://127.0.0.1:7860"},"port":42003}
+2025-12-14T13:31:10.028Z [memory] 
+2025-12-14T13:31:10.033Z [api log] ✅ Gradio is running! Opening web UI...
+2025-12-14T13:31:10.033Z [api log] 
+2025-12-14T13:31:10.033Z [api log] 
+2025-12-15T04:49:00.146Z [memory] {"ts":1765774140144,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:49:00.146Z [memory] 
+2025-12-15T04:49:00.146Z [memory] {"ts":1765774140144,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:49:00.146Z [memory] 
+2025-12-15T04:49:00.167Z [api log] 🚀 Starting Gradio Sketchpad Demo...
+2025-12-15T04:49:00.167Z [api log] 
+2025-12-15T04:49:00.167Z [api log] 
+2025-12-15T04:49:00.713Z [memory] {"ts":1765774140713,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:49:00.713Z [memory] 
+2025-12-15T04:49:06.355Z [memory] {"ts":1765774146355,"step":2,"input":{"id":"a333d6ae-e749-41de-9703-7c9e1e151219","event":["http://127.0.0.1:7860","http://127.0.0.1:7860"]},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:49:06.355Z [memory] 
+2025-12-15T04:49:06.360Z [api local.set] 
+2025-12-15T04:49:06.360Z [api local.set] 
+2025-12-15T04:49:06.360Z [api local.set] ===================================================
+2025-12-15T04:49:06.360Z [api local.set] 
+2025-12-15T04:49:06.360Z [api local.set] 
+2025-12-15T04:49:06.360Z [api local.set] ===================================================
+2025-12-15T04:49:06.360Z [api local.set] 
+2025-12-15T04:49:06.360Z [api local.set] 
+2025-12-15T04:49:06.360Z [api local.set] # local variables
+2025-12-15T04:49:06.360Z [api local.set] 
+2025-12-15T04:49:06.360Z [api local.set] {
+2025-12-15T04:49:06.360Z [api local.set]   "url": "http://127.0.0.1:7860"
+2025-12-15T04:49:06.360Z [api local.set] }
+2025-12-15T04:49:06.956Z [memory] {"ts":1765774146956,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{"url":"http://127.0.0.1:7860"},"port":42003}
+2025-12-15T04:49:06.956Z [memory] 
+2025-12-15T04:49:06.958Z [api log] ✅ Gradio is running! Opening web UI...
+2025-12-15T04:49:06.958Z [api log] 
+2025-12-15T04:49:06.958Z [api log] 
+2025-12-15T04:53:06.727Z [memory] {"ts":1765774386727,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:53:06.727Z [memory] 
+2025-12-15T04:53:06.727Z [memory] {"ts":1765774386727,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:53:06.727Z [memory] 
+2025-12-15T04:53:06.749Z [api log] 🚀 Starting Gradio Sketchpad Demo...
+2025-12-15T04:53:06.749Z [api log] 
+2025-12-15T04:53:06.749Z [api log] 
+2025-12-15T04:53:07.295Z [memory] {"ts":1765774387295,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:53:07.295Z [memory] 
+2025-12-15T04:53:12.560Z [memory] {"ts":1765774392559,"step":2,"input":{"id":"fef5fa57-cb6f-4544-a357-302cde179f79","event":["http://127.0.0.1:7860","http://127.0.0.1:7860"]},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:53:12.560Z [memory] 
+2025-12-15T04:53:12.606Z [api local.set] 
+2025-12-15T04:53:12.606Z [api local.set] 
+2025-12-15T04:53:12.606Z [api local.set] ===================================================
+2025-12-15T04:53:12.606Z [api local.set] 
+2025-12-15T04:53:12.606Z [api local.set] {
+2025-12-15T04:53:12.606Z [api local.set]   "url": "http://127.0.0.1:7860"
+2025-12-15T04:53:12.606Z [api local.set] }
+2025-12-15T04:53:12.606Z [api local.set] # local variables
+2025-12-15T04:53:12.606Z [api local.set] 
+2025-12-15T04:53:12.606Z [api local.set] 
+2025-12-15T04:53:12.606Z [api local.set] ===================================================
+2025-12-15T04:53:12.606Z [api local.set] 
+2025-12-15T04:53:12.606Z [api local.set] 
+2025-12-15T04:53:13.167Z [memory] {"ts":1765774393167,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{"url":"http://127.0.0.1:7860"},"port":42003}
+2025-12-15T04:53:13.167Z [memory] 
+2025-12-15T04:53:13.169Z [api log] 
+2025-12-15T04:53:13.169Z [api log] 
+2025-12-15T04:53:13.169Z [api log] ✅ Gradio is running! Opening web UI...
+2025-12-15T04:54:13.031Z [memory] {"ts":1765774453030,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:54:13.031Z [memory] 
+2025-12-15T04:54:13.032Z [memory] {"ts":1765774453030,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:54:13.032Z [memory] 
+2025-12-15T04:54:13.051Z [api log] 🚀 Starting Gradio Sketchpad Demo...
+2025-12-15T04:54:13.051Z [api log] 
+2025-12-15T04:54:13.051Z [api log] 
+2025-12-15T04:54:13.615Z [memory] {"ts":1765774453615,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:54:13.615Z [memory] 
+2025-12-15T04:54:19.186Z [memory] {"ts":1765774459186,"step":2,"input":{"id":"0df947fc-6ae2-4183-996b-881114421003","event":["http://127.0.0.1:7860","http://127.0.0.1:7860"]},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T04:54:19.186Z [memory] 
+2025-12-15T04:54:19.190Z [api local.set] 
+2025-12-15T04:54:19.190Z [api local.set] 
+2025-12-15T04:54:19.190Z [api local.set] ===================================================
+2025-12-15T04:54:19.190Z [api local.set] 
+2025-12-15T04:54:19.191Z [api local.set] {
+2025-12-15T04:54:19.191Z [api local.set]   "url": "http://127.0.0.1:7860"
+2025-12-15T04:54:19.191Z [api local.set] }
+2025-12-15T04:54:19.191Z [api local.set] # local variables
+2025-12-15T04:54:19.191Z [api local.set] 
+2025-12-15T04:54:19.191Z [api local.set] 
+2025-12-15T04:54:19.191Z [api local.set] ===================================================
+2025-12-15T04:54:19.191Z [api local.set] 
+2025-12-15T04:54:19.191Z [api local.set] 
+2025-12-15T04:54:19.794Z [memory] {"ts":1765774459793,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{"url":"http://127.0.0.1:7860"},"port":42003}
+2025-12-15T04:54:19.794Z [memory] 
+2025-12-15T04:54:19.796Z [api log] ✅ Gradio is running! Opening web UI...
+2025-12-15T04:54:19.796Z [api log] 
+2025-12-15T04:54:19.796Z [api log] 
+2025-12-15T05:01:46.443Z [memory] {"ts":1765774906442,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T05:01:46.443Z [memory] 
+2025-12-15T05:01:46.444Z [memory] {"ts":1765774906442,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T05:01:46.444Z [memory] 
+2025-12-15T05:01:46.462Z [api log] 🚀 Starting Gradio Sketchpad Demo...
+2025-12-15T05:01:46.463Z [api log] 
+2025-12-15T05:01:46.463Z [api log] 
+2025-12-15T05:01:47.019Z [memory] {"ts":1765774907019,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T05:01:47.019Z [memory] 
+2025-12-15T05:01:52.444Z [memory] {"ts":1765774912444,"step":2,"input":{"id":"38a8a68d-67ee-4ae2-abd5-7ea9b21c0131","event":["http://127.0.0.1:7860","http://127.0.0.1:7860"]},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-15T05:01:52.444Z [memory] 
+2025-12-15T05:01:52.448Z [api local.set] 
+2025-12-15T05:01:52.448Z [api local.set] 
+2025-12-15T05:01:52.448Z [api local.set] ===================================================
+2025-12-15T05:01:52.448Z [api local.set] 
+2025-12-15T05:01:52.448Z [api local.set] # local variables
+2025-12-15T05:01:52.448Z [api local.set] 
+2025-12-15T05:01:52.448Z [api local.set] 
+2025-12-15T05:01:52.448Z [api local.set] ===================================================
+2025-12-15T05:01:52.448Z [api local.set] 
+2025-12-15T05:01:52.448Z [api local.set] 
+2025-12-15T05:01:52.448Z [api local.set] {
+2025-12-15T05:01:52.448Z [api local.set]   "url": "http://127.0.0.1:7860"
+2025-12-15T05:01:52.448Z [api local.set] }
+2025-12-15T05:01:53.036Z [memory] {"ts":1765774913035,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{"url":"http://127.0.0.1:7860"},"port":42003}
+2025-12-15T05:01:53.036Z [memory] 
+2025-12-15T05:01:53.038Z [api log] ✅ Gradio is running! Opening web UI...
+2025-12-15T05:01:53.038Z [api log] 
+2025-12-15T05:01:53.038Z [api log] 

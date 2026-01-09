@@ -1,0 +1,10 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch\app>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base & C:\pinokio\api\Gradiosketch\app\env\Scripts\activate C:\pinokio\api\Gradiosketch\app\env && uv pip install -r requirements.txt
+
+Using Python 3.10.16 environment at: env
+Audited 2 packages in 11ms
+
+(env) (base) C:\pinokio\api\Gradiosketch\app>

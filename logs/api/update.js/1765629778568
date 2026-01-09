@@ -1,0 +1,22 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch\app>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base && pnpm i --frozen-lockfile --ignore-scripts
+Scope: all 81 workspace projects
+Lockfile is up to date, resolution step is skipped
+Packages: +1209
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Downloading storybook@9.1.16: 9.91 MB/9.91 MB, done
+Downloading mermaid@11.12.1: 14.36 MB/14.36 MB, done
+Downloading cytoscape-fcose@2.2.0: 7.60 MB/7.60 MB, done
+Downloading pixi.js@8.14.1: 13.23 MB/13.23 MB, done
+Downloading @babylonjs/core@8.36.1: 11.07 MB/11.07 MB, done
+Downloading @babylonjs/viewer@8.36.1: 7.80 MB/7.80 MB, done
+Downloading hls.js@1.6.14: 5.86 MB/5.86 MB, done
+Downloading @cloudflare/workerd-windows-64@1.20251109.0: 29.68 MB/29.68 MB, done
+Progress: resolved 1209, reused 97, downloaded 1108, added 1209, done
+Downloading @img/sharp-win32-x64@0.33.5: 8.18 MB/8.18 MB, done
+Done in 30.9s using pnpm v10.17.0
+
+(base) C:\pinokio\api\Gradiosketch\app>

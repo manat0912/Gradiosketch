@@ -1,0 +1,104 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base && npx -y https://github.com/google-gemini/gemini-cli  --include-directories C:\pinokio\prototype
+npm warn Unknown env config "symlink". This will stop working in the next major version of npm.
+
+ ████████████  ██████████ ██████   ██████ █████ ██████   █████ █████
+░░░██████░░░░░███░░███░░░░░█░░██████ ██████ ░░███ ░░██████ ░░███ ░░███
+  ░░░███      ███     ░░░  ░███  █ ░  ░███░█████░███  ░███  ░███░███ ░███  ░███
+    ░░░███   ░███░██████    ░███░░███ ░███  ░███  ░███░░███░███  ░███
+     ███░    ░███    █████ ░███░░█    ░███ ░░░  ░███  ░███  ░███ ░░██████  ░███
+   ███░      ░░███  ░░███  ░███ ░   █ ░███      ░███  ░███  ░███  ░░█████  ░███
+ ███░░░█████████  ██████████ █████     █████ █████ █████  ░░█████ █████
+░░░░░░░░░░░░  ░░░░░░░░░░ ░░░░░     ░░░░░ ░░░░░ ░░░░░    ░░░░░ ░░░░░
+
+v0.21.0-nightly.20251213.977248e09
+Tips for getting started:
+1. Ask questions, edit files, or run commands.
+2. Be specific for the best results.
+3. /help for more information.
+
+> can you make the js files show up in the pinokios terminal
+
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  ReadFile pinokio.js                                                                                                                                                                                                                                 │
+│                                                                                                                                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ I will update the pinokio.js file to display all .js files in a "Scripts" menu. This will make it easier to see and run the available scripts.
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Edit pinokio.js: const path = require('path')... => const path = require('path')...                                                                                                                                                                 │
+│                                                                                                                                                                                                                                                        │
+│  1   const path = require('path')│
+│  2 + const fs = require('fs')│
+│  3   module.exports = async (req, ondata, kernel) => {│
+│  4     let running = await kernel.running(__dirname, "start.js")│
+│  5     let installed = await kernel.exists(__dirname, "app")│
+│  6     let url = await kernel.local(__dirname, "start.js", "url")│
+│  7 +   let menu│
+│  8     if (running) {│
+│  9       if (url) {│
+│  8 -       return [{│
+│ 10 +       menu = [{│
+│ 11"icon": "fa-solid fa-rocket",│
+│ 12"text": "Open Web UI",│
+│ 13"href": url,│
+│ ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ │
+│ 22"href": "reset.js"│
+│ 23}]│
+│ 24       } else {│
+│ 23 -       return [{│
+│ 25 +       menu = [{│
+│ 26"icon": "fa-solid fa-arrows-rotate",│
+│ 27"text": "Update",│
+│ 28"href": "update.js"│
+│ 34       }│
+│ 35     } else {│
+│ 36       if (installed) {│
+│ 35 -       return [{│
+│ 37 +       menu = [{│
+│ 38"icon": "fa-solid fa-power-off",│
+│ 39"text": "Start",│
+│ 40"href": "start.js",│
+│ ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════ │
+│ 52"href": "reset.js"│
+│ 53}]│
+│ 54       } else {│
+│ 53 -       return [{│
+│ 55 +       menu = [{│
+│ 56"icon": "fa-solid fa-plug",│
+│ 57"text": "Install",│
+│ 58"href": "install.js",│
+│ 63}]│
+│ 64       }│
+│ 65     }│
+│ 66 + │
+│ 67 +   try {│
+│ 68 +     const jsFiles = fs.readdirSync(__dirname).filter(file => file.endsWith('.js'));│
+│ 69 +     const jsFileItems = jsFiles.map(file => ({│
+│ 70 +       icon: "fa-brands fa-js",│
+│ 71 +       text: file,│
+│ 72 +       href: file│
+│ 73 +     }));│
+│ 74 + │
+│ 75 +     if (jsFileItems.length > 0) {│
+│ 76 +       menu.push({│
+│ 77 +"icon": "fa-solid fa-file-code",│
+│ 78 +"text": "Scripts",│
+│ 79 +"menu": jsFileItems│
+│ 80 +       });│
+│ 81       }│
+│ 82 +   } catch (e) {│
+│ 83 +     // if it fails, just return the original menu│
+│ 84 +   }│
+│ 85 +   return menu│
+│ 86 + }│
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✦ I've updated the pinokio.js file to display the .js files in the terminal.
+
+ Using: 2 GEMINI.md filesaccepting edits (shift + tab to toggle)
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ >   Type your message or @path/to/file                                                                                                                                                                                                                 │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ C:\pinokio\api\Gradiosketchno sandbox (see /docs)auto 

@@ -1,0 +1,8 @@
+[memory]
+{"ts":1765626867118,"step":0,"input":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"8ca76449-0858-43a6-9393-86f89151f780"},"args":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"8ca76449-0858-43a6-9393-86f89151f780"},"global":{},"local":{},"port":42003}
+
+[api exec]
+██ Exec: antigravity .
+
+[memory]
+{"ts":1765626867943,"step":1,"input":{"error":null,"stderr":""},"args":{"cwd":"C:\\pinokio\\api\\Gradiosketch","session":"8ca76449-0858-43a6-9393-86f89151f780"},"global":{},"local":{},"port":42003}

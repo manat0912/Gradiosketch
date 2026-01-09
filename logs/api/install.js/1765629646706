@@ -1,0 +1,11 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch\app>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base && python scripts/generate_theme.py
+Traceback (most recent call last):
+  File "C:\pinokio\api\Gradiosketch\app\scripts\generate_theme.py", line 3, in <module>
+    from gradio import themes
+ModuleNotFoundError: No module named 'gradio'
+
+(base) C:\pinokio\api\Gradiosketch\app>

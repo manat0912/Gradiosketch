@@ -1,0 +1,230 @@
+2025-12-13T12:01:18.578Z [memory] {"ts":1765627278576,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:01:18.578Z [memory] 
+2025-12-13T12:01:18.578Z [memory] {"ts":1765627278576,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:01:18.578Z [memory] 
+2025-12-13T12:01:22.198Z [memory] {"ts":1765627282196,"step":1,"input":{"id":"ec400528-d450-4175-8c67-171a8d612572"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:01:22.198Z [memory] 
+2025-12-13T12:01:46.841Z [memory] {"ts":1765627306840,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:01:46.841Z [memory] 
+2025-12-13T12:01:46.841Z [memory] {"ts":1765627306840,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:01:46.841Z [memory] 
+2025-12-13T12:01:50.432Z [memory] {"ts":1765627310432,"step":1,"input":{"id":"332991e2-8616-4b7e-9971-99b65122b0f3"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:01:50.432Z [memory] 
+2025-12-13T12:04:40.076Z [memory] {"ts":1765627480076,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:04:40.076Z [memory] 
+2025-12-13T12:04:40.076Z [memory] {"ts":1765627480076,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:04:40.076Z [memory] 
+2025-12-13T12:04:43.700Z [memory] {"ts":1765627483700,"step":1,"input":{"id":"bb8514ab-31a8-4639-9094-c84b8da869d2"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:04:43.700Z [memory] 
+2025-12-13T12:04:52.910Z [memory] {"ts":1765627492910,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:04:52.910Z [memory] 
+2025-12-13T12:04:52.910Z [memory] {"ts":1765627492910,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:04:52.910Z [memory] 
+2025-12-13T12:04:56.496Z [memory] {"ts":1765627496495,"step":1,"input":{"id":"a2aac468-9f2d-4959-b752-b88d69203d03"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:04:56.496Z [memory] 
+2025-12-13T12:07:13.982Z [memory] {"ts":1765627633981,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:07:13.982Z [memory] 
+2025-12-13T12:07:13.982Z [memory] {"ts":1765627633981,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:07:13.982Z [memory] 
+2025-12-13T12:07:14.004Z [api fs.rm] 
+2025-12-13T12:07:14.004Z [api fs.rm] removing:
+2025-12-13T12:07:14.004Z [api fs.rm] C:\pinokio\api\Gradiosketch\app
+2025-12-13T12:07:14.004Z [api fs.rm] 
+2025-12-13T12:07:14.376Z [api fs.rm] done
+2025-12-13T12:07:14.376Z [api fs.rm] 
+2025-12-13T12:07:14.878Z [memory] {"ts":1765627634878,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:07:14.878Z [memory] 
+2025-12-13T12:07:55.330Z [memory] {"ts":1765627675330,"step":2,"input":{"id":"24db5ef9-f87a-45f0-b343-6faea6f90eac"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:07:55.330Z [memory] 
+2025-12-13T12:08:35.585Z [memory] {"ts":1765627715584,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:08:35.585Z [memory] 
+2025-12-13T12:08:35.586Z [memory] {"ts":1765627715584,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:08:35.586Z [memory] 
+2025-12-13T12:08:35.609Z [api fs.rm] 
+2025-12-13T12:08:35.609Z [api fs.rm] removing:
+2025-12-13T12:08:35.609Z [api fs.rm] C:\pinokio\api\Gradiosketch\app
+2025-12-13T12:08:35.609Z [api fs.rm] 
+2025-12-13T12:08:36.114Z [api fs.rm] done
+2025-12-13T12:08:36.114Z [api fs.rm] 
+2025-12-13T12:08:36.685Z [memory] {"ts":1765627716684,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:08:36.685Z [memory] 
+2025-12-13T12:09:09.459Z [memory] {"ts":1765627749459,"step":2,"input":{"id":"5a12100e-1479-4cea-b9ce-946e64c53edd"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:09:09.459Z [memory] 
+2025-12-13T12:39:51.657Z [memory] {"ts":1765629591656,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:39:51.657Z [memory] 
+2025-12-13T12:39:51.657Z [memory] {"ts":1765629591656,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:39:51.657Z [memory] 
+2025-12-13T12:39:51.683Z [api log] 🚀 Starting Gradio Installation...
+2025-12-13T12:39:51.683Z [api log] 
+2025-12-13T12:39:51.683Z [api log] 
+2025-12-13T12:39:52.205Z [memory] {"ts":1765629592205,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:39:52.205Z [memory] 
+2025-12-13T12:39:52.226Z [api log] Removing old installation...
+2025-12-13T12:39:52.227Z [api log] 
+2025-12-13T12:39:52.227Z [api log] 
+2025-12-13T12:39:52.747Z [memory] {"ts":1765629592746,"step":2,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:39:52.747Z [memory] 
+2025-12-13T12:39:52.870Z [api fs.rm] 
+2025-12-13T12:39:52.870Z [api fs.rm] removing:
+2025-12-13T12:39:52.870Z [api fs.rm] C:\pinokio\api\Gradiosketch\app
+2025-12-13T12:39:52.870Z [api fs.rm] 
+2025-12-13T12:39:52.871Z [api fs.rm] done
+2025-12-13T12:39:52.871Z [api fs.rm] 
+2025-12-13T12:39:53.390Z [memory] {"ts":1765629593390,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:39:53.390Z [memory] 
+2025-12-13T12:39:53.412Z [api log] Cloning Gradio repository from GitHub...
+2025-12-13T12:39:53.412Z [api log] 
+2025-12-13T12:39:53.412Z [api log] 
+2025-12-13T12:39:53.938Z [memory] {"ts":1765629593936,"step":4,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:39:53.938Z [memory] 
+2025-12-13T12:40:36.198Z [memory] {"ts":1765629636198,"step":5,"input":{"id":"2bfe9547-3a7a-4f02-8d55-0f5f85a9daf8"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:40:36.198Z [memory] 
+2025-12-13T12:40:36.220Z [api log] Installing Python dependencies (this may take several minutes)...
+2025-12-13T12:40:36.221Z [api log] 
+2025-12-13T12:40:36.221Z [api log] 
+2025-12-13T12:40:36.768Z [memory] {"ts":1765629636768,"step":6,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:40:36.768Z [memory] 
+2025-12-13T12:40:46.706Z [memory] {"ts":1765629646706,"step":7,"input":{"id":"532d29fa-ab6c-42c1-afff-2b0e4f94b57e"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:40:46.706Z [memory] 
+2025-12-13T12:40:46.727Z [api log] Generating theme configuration...
+2025-12-13T12:40:46.727Z [api log] 
+2025-12-13T12:40:46.727Z [api log] 
+2025-12-13T12:40:47.313Z [memory] {"ts":1765629647312,"step":8,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:40:47.313Z [memory] 
+2025-12-13T12:41:51.769Z [memory] {"ts":1765629711768,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:41:51.769Z [memory] 
+2025-12-13T12:41:51.769Z [memory] {"ts":1765629711768,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:41:51.769Z [memory] 
+2025-12-13T12:41:51.792Z [api log] 
+2025-12-13T12:41:51.792Z [api log] 
+2025-12-13T12:41:51.792Z [api log] 🚀 Starting Gradio Installation...
+2025-12-13T12:41:52.317Z [memory] {"ts":1765629712316,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:41:52.317Z [memory] 
+2025-12-13T12:41:52.338Z [api log] Removing old installation...
+2025-12-13T12:41:52.338Z [api log] 
+2025-12-13T12:41:52.338Z [api log] 
+2025-12-13T12:41:52.855Z [memory] {"ts":1765629712854,"step":2,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:41:52.855Z [memory] 
+2025-12-13T12:41:52.974Z [api fs.rm] 
+2025-12-13T12:41:52.974Z [api fs.rm] removing:
+2025-12-13T12:41:52.974Z [api fs.rm] C:\pinokio\api\Gradiosketch\app
+2025-12-13T12:41:52.974Z [api fs.rm] 
+2025-12-13T12:41:52.975Z [api fs.rm] done
+2025-12-13T12:41:52.975Z [api fs.rm] 
+2025-12-13T12:41:53.485Z [memory] {"ts":1765629713485,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:41:53.485Z [memory] 
+2025-12-13T12:41:53.506Z [api log] Cloning Gradio repository from GitHub...
+2025-12-13T12:41:53.506Z [api log] 
+2025-12-13T12:41:53.506Z [api log] 
+2025-12-13T12:41:54.039Z [memory] {"ts":1765629714039,"step":4,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:41:54.039Z [memory] 
+2025-12-13T12:42:27.233Z [memory] {"ts":1765629747232,"step":5,"input":{"id":"e900799f-33c4-4f70-ab95-bad491fa6f76"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:27.233Z [memory] 
+2025-12-13T12:42:27.255Z [api log] 
+2025-12-13T12:42:27.255Z [api log] 
+2025-12-13T12:42:27.255Z [api log] Installing Python dependencies (this may take several minutes)...
+2025-12-13T12:42:27.813Z [memory] {"ts":1765629747812,"step":6,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:27.813Z [memory] 
+2025-12-13T12:42:36.237Z [memory] {"ts":1765629756236,"step":7,"input":{"id":"147b4c55-c5c7-4503-b35a-bd9327faa9fc"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:36.237Z [memory] 
+2025-12-13T12:42:36.266Z [api log] 
+2025-12-13T12:42:36.266Z [api log] 
+2025-12-13T12:42:36.266Z [api log] Generating theme configuration...
+2025-12-13T12:42:36.850Z [memory] {"ts":1765629756850,"step":8,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:42:36.850Z [memory] 
+2025-12-13T12:46:17.651Z [memory] {"ts":1765629977650,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:17.651Z [memory] 
+2025-12-13T12:46:17.651Z [memory] {"ts":1765629977650,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:17.651Z [memory] 
+2025-12-13T12:46:17.674Z [api log] 🚀 Starting Gradio Installation...
+2025-12-13T12:46:17.675Z [api log] 
+2025-12-13T12:46:17.675Z [api log] 
+2025-12-13T12:46:18.204Z [memory] {"ts":1765629978204,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:18.204Z [memory] 
+2025-12-13T12:46:18.227Z [api log] Removing old installation...
+2025-12-13T12:46:18.227Z [api log] 
+2025-12-13T12:46:18.227Z [api log] 
+2025-12-13T12:46:18.747Z [memory] {"ts":1765629978747,"step":2,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:18.747Z [memory] 
+2025-12-13T12:46:18.878Z [api fs.rm] 
+2025-12-13T12:46:18.878Z [api fs.rm] removing:
+2025-12-13T12:46:18.878Z [api fs.rm] C:\pinokio\api\Gradiosketch\app
+2025-12-13T12:46:18.878Z [api fs.rm] 
+2025-12-13T12:46:18.879Z [api fs.rm] done
+2025-12-13T12:46:18.879Z [api fs.rm] 
+2025-12-13T12:46:19.402Z [memory] {"ts":1765629979401,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:19.402Z [memory] 
+2025-12-13T12:46:19.423Z [api log] Cloning Gradio repository from GitHub...
+2025-12-13T12:46:19.423Z [api log] 
+2025-12-13T12:46:19.423Z [api log] 
+2025-12-13T12:46:19.956Z [memory] {"ts":1765629979955,"step":4,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:19.956Z [memory] 
+2025-12-13T12:46:47.491Z [memory] {"ts":1765630007491,"step":5,"input":{"id":"44367e27-2303-4e47-b461-03040d492153"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:47.491Z [memory] 
+2025-12-13T12:46:47.512Z [api log] Installing Python dependencies (this may take several minutes)...
+2025-12-13T12:46:47.512Z [api log] 
+2025-12-13T12:46:47.512Z [api log] 
+2025-12-13T12:46:48.063Z [memory] {"ts":1765630008062,"step":6,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:48.063Z [memory] 
+2025-12-13T12:46:56.449Z [memory] {"ts":1765630016449,"step":7,"input":{"id":"2f762138-7e38-496b-b808-0cb307c0d60c"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:56.449Z [memory] 
+2025-12-13T12:46:56.472Z [api log] Installing Node.js dependencies...
+2025-12-13T12:46:56.472Z [api log] 
+2025-12-13T12:46:56.472Z [api log] 
+2025-12-13T12:46:57.056Z [memory] {"ts":1765630017055,"step":8,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:46:57.056Z [memory] 
+2025-12-13T12:47:14.527Z [memory] {"ts":1765630034526,"step":9,"input":{"id":"00b64e76-00fe-44f0-9e14-9929acfde0ed"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:47:14.527Z [memory] 
+2025-12-13T12:47:14.549Z [api log] Building JavaScript/Svelte frontend components (this may take 5-10 minutes)...
+2025-12-13T12:47:14.549Z [api log] 
+2025-12-13T12:47:14.549Z [api log] 
+2025-12-13T12:47:15.144Z [memory] {"ts":1765630035144,"step":10,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:47:15.144Z [memory] 
+2025-12-13T12:50:58.791Z [memory] {"ts":1765630258790,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:50:58.791Z [memory] 
+2025-12-13T12:50:58.791Z [memory] {"ts":1765630258790,"step":0,"input":{"fullscreen":"true","run":"true"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:50:58.791Z [memory] 
+2025-12-13T12:50:58.814Z [api log] 🚀 Starting Gradio Installation...
+2025-12-13T12:50:58.814Z [api log] 
+2025-12-13T12:50:58.814Z [api log] 
+2025-12-13T12:50:59.352Z [memory] {"ts":1765630259352,"step":1,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:50:59.352Z [memory] 
+2025-12-13T12:50:59.374Z [api log] Removing old installation...
+2025-12-13T12:50:59.374Z [api log] 
+2025-12-13T12:50:59.374Z [api log] 
+2025-12-13T12:50:59.888Z [memory] {"ts":1765630259888,"step":2,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:50:59.888Z [memory] 
+2025-12-13T12:51:00.015Z [api fs.rm] 
+2025-12-13T12:51:00.015Z [api fs.rm] removing:
+2025-12-13T12:51:00.015Z [api fs.rm] C:\pinokio\api\Gradiosketch\app
+2025-12-13T12:51:00.015Z [api fs.rm] 
+2025-12-13T12:51:00.016Z [api fs.rm] done
+2025-12-13T12:51:00.016Z [api fs.rm] 
+2025-12-13T12:51:00.539Z [memory] {"ts":1765630260539,"step":3,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:51:00.539Z [memory] 
+2025-12-13T12:51:00.560Z [api log] Cloning Gradio repository from GitHub...
+2025-12-13T12:51:00.560Z [api log] 
+2025-12-13T12:51:00.560Z [api log] 
+2025-12-13T12:51:01.095Z [memory] {"ts":1765630261094,"step":4,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:51:01.095Z [memory] 
+2025-12-13T12:51:35.547Z [memory] {"ts":1765630295546,"step":5,"input":{"id":"8ee30b44-ce67-4a03-be54-3f269a7fbfb9"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:51:35.547Z [memory] 
+2025-12-13T12:51:35.567Z [api log] Installing Python dependencies (this may take several minutes)...
+2025-12-13T12:51:35.567Z [api log] 
+2025-12-13T12:51:35.567Z [api log] 
+2025-12-13T12:51:36.121Z [memory] {"ts":1765630296121,"step":6,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:51:36.121Z [memory] 
+2025-12-13T12:51:45.109Z [memory] {"ts":1765630305108,"step":7,"input":{"id":"c3123f7c-978e-49f5-b920-14a98f4c791f"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:51:45.109Z [memory] 
+2025-12-13T12:51:45.133Z [api log] Installing Node.js dependencies...
+2025-12-13T12:51:45.133Z [api log] 
+2025-12-13T12:51:45.133Z [api log] 
+2025-12-13T12:51:45.705Z [memory] {"ts":1765630305705,"step":8,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:51:45.705Z [memory] 
+2025-12-13T12:52:02.871Z [memory] {"ts":1765630322871,"step":9,"input":{"id":"c4302be6-a60a-4c64-9350-8c4c72b6d626"},"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:52:02.871Z [memory] 
+2025-12-13T12:52:02.894Z [api log] 
+2025-12-13T12:52:02.894Z [api log] 
+2025-12-13T12:52:02.894Z [api log] Building JavaScript/Svelte frontend components (this may take 5-10 minutes)...
+2025-12-13T12:52:03.483Z [memory] {"ts":1765630323483,"step":10,"args":{"fullscreen":"true","run":"true"},"global":{},"local":{},"port":42003}
+2025-12-13T12:52:03.483Z [memory] 

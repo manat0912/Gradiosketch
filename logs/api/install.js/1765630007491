@@ -1,0 +1,80 @@
+[api shell.run]
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\pinokio\api\Gradiosketch\app>conda_hook & conda deactivate & conda deactivate & conda deactivate & conda activate base & python -m venv C:\pinokio\api\Gradiosketch\app\env & C:\pinokio\api\Gradiosketch\app\env\Scripts\activate C:\pinokio\api\Gradiosketch\app\env & C:\pinokio\api\Gradiosketch\app\env\Scripts\deactivate & C:\pinokio\api\Gradiosketch\app\env\Scripts\activate C:\pinokio\api\Gradiosketch\app\env && uv pip install -r ../requirements.txt
+Using Python 3.10.16 environment at: env
+Resolved 70 packages in 40ms                                                                                                                                                                                                                              
+Installed 70 packages in 985ms
+ + aiofiles==24.1.0
+ + annotated-doc==0.0.4
+ + annotated-types==0.7.0
+ + anyio==4.12.0
+ + attrs==25.4.0
+ + authlib==1.6.6
+ + brotli==1.2.0
+ + certifi==2025.11.12
+ + cffi==2.0.0
+ + click==8.3.1
+ + colorama==0.4.6
+ + cryptography==46.0.3
+ + exceptiongroup==1.3.1
+ + fastapi==0.124.4
+ + ffmpy==1.0.0
+ + filelock==3.20.0
+ + fsspec==2025.12.0
+ + gradio==6.1.0
+ + gradio-client==2.0.1
+ + groovy==0.1.2
+ + h11==0.16.0
+ + hf-xet==1.2.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + httpx-sse==0.4.3
+ + huggingface-hub==1.2.3
+ + idna==3.11
+ + itsdangerous==2.2.0
+ + jinja2==3.1.6
+ + jsonschema==4.25.1
+ + jsonschema-specifications==2025.9.1
+ + markdown-it-py==4.0.0
+ + markupsafe==3.0.3
+ + mcp==1.24.0
+ + mdurl==0.1.2
+ + numpy==2.2.6
+ + orjson==3.11.5
+ + packaging==25.0
+ + pandas==2.3.3
+ + pillow==12.0.0
+ + pycparser==2.23
+ + pydantic==2.12.4
+ + pydantic-core==2.41.5
+ + pydantic-settings==2.12.0
+ + pydub==0.25.1
+ + pygments==2.19.2
+ + pyjwt==2.10.1
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.1
+ + python-multipart==0.0.20
+ + pytz==2025.2
+ + pywin32==311
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + rich==14.2.0
+ + rpds-py==0.30.0
+ + safehttpx==0.1.7
+ + semantic-version==2.10.0
+ + shellingham==1.5.4
+ + six==1.17.0
+ + sse-starlette==3.0.3
+ +starlette==0.50.0
+ + tomlkit==0.13.3
+ + tqdm==4.67.1
+ + typer==0.20.0
+ + typer-slim==0.20.0
+ + typing-extensions==4.15.0
+ + typing-inspection==0.4.2
+ + tzdata==2025.2
+ + uvicorn==0.38.0
+
+(env) (base) C:\pinokio\api\Gradiosketch\app>
